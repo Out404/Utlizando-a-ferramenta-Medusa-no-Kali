@@ -13,4 +13,6 @@ Se como saída der que a maioria dos pacotes forem entregues significa que é po
 ## Reconhecimento
 
 Na vida real, um ataque não começa com a entrega de um payload no devido alvo, mas sim na etapa de reconhecimento do alvo. Como atacar um alvo em que você nem sabe o que têm de vulverável nele em questão?
-Então temos a ferramenta certa utilizada nesse caso o `NMAP`, que de forma resumida é uma ferramenta com o objetivo de scanear quais serviços estão disponíveis da máquina e quais não estão. Como já é uma ferramenta que já está instalada no kali linux, já podemos utiliza-lá, para entender o que o nmao faz, com seus respectivos argumentos para que seja feito de forma correta conforme os parâmetros definidos, podemos utilizar o comando 
+Então temos a ferramenta certa utilizada nesse caso o `NMAP`, que de forma resumida é uma ferramenta com o objetivo de scanear quais serviços estão disponíveis da máquina e quais não estão. Como já é uma ferramenta que já está instalada no kali linux, já podemos utiliza-lá, para entender o que o nmao faz, com seus respectivos argumentos para que seja feito de forma correta conforme os parâmetros definidos, podemos utilizar o comando:
+
+```map -v -sV 192.168.1.3```
