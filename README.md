@@ -1,4 +1,4 @@
-# Utlizando-a-ferramenta-Medusa-no-Kali
+# Simulando um Ataque de Brute Force de Senhas com Medusa e Kali Linux
 
 ## Construindo o Ambiente
 Nesse Laboratório, o objetivo é usar duas máquinas, com o intuito de simular um ataque pelo kali linux, com uma máquina vulnerável que é a metasploitable2. 
