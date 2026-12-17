@@ -116,6 +116,8 @@ Raw packets sent: 1001 (44.028KB) | Rcvd: 1001 (40.120KB)
 ```
 O que podemos identifcar? que temos serviços que estão abertos, que serviram de possível exploração para o atacante em questão, como ftp, telnet, http ,mysql e etc. Certo, agora vamos imaginar da seguinte forma, o determinado atacante deseja acessar o serviço ftp, para realizar transferências de arquivos de sua máquina para a máquina alvo, podendo ser para vários objetivos, como implantar um backdoor ou enviar um payload. Mas para acessar tal serviço da máquina é preciso o nome do usuário e a senha do mesmo, imaginamos que o atacante está explorando um sistema real e vulnerável, em que não tenha a senha o que ele pode fazer? realizar brute force, ou seja, testar possibilidades de combinações para acessar tal serviço, algo que será feito no nosso lab.
 
+## Brute Force
+
 Mas antes de tudo, em cenários que o atacante precisa documentar, a possibilidade de usuários e senhas em um ataque, vamos criar dois arquivos um para possíveis usuários e outros para possíveis senhas, que são comuns. 
 
 Da seguinte forma vamos executar os comandos:
@@ -166,7 +168,32 @@ Medusa v2.3 [http://www.foofus.net] (C) JoMo-Kun / Foofus Networks jmk@foofus.ne
 ```
 O comando em questão, retorna para a gente um sequência de combinações feitas com um determinado nome e uma senha, se olharmos na linha 8, veremos que a conta foi achada, dada sucesso para usuário msfadmin e senha msfadmin.
 
-Agora que sabemos o usuário e a senha vamos testar, para logar no serviço FTP da máquina alvo:
+ftp 192.168.1.3
+Connected to 192.168.1.3.
+220 (vsFTPd 2.3.4)
+Name (192.168.1.3:kali): 
+
+
+Agora que sabemos o usuário e a senha vamos testar, para logar no serviço FTP da máquina alvo executamos:
+
+```
+ftp 192.168.1.3
+```
+
+
+Logo na saída aparece:
+
+
+```
+ftp 192.168.1.3
+Connected to 192.168.1.3.
+220 (vsFTPd 2.3.4)
+Name (192.168.1.3:kali):
+```
+
+Colocamos o usuário e a senha que achamos:
+
+
 ```
 ftp 192.168.1.3
 Connected to 192.168.1.3.
@@ -180,9 +207,10 @@ Using binary mode to transfer files.
 ftp> exit
 421 Timeout.
 ```
+
 Sucesso! Conseguimos logar na máquina alvo usando o serviço FTP, através da medusa.
 
-Conclusão
+## Conclusão
 
 1 - Identificamos um serviço aberto, que tinha potencial de ser explorado, algo que acontece em muitos cenários da realidade em que são habilitados serviços, mesmo sem que estejam sendo utilizados, com isso uma maneira de mitigar seria desabilitar tais serviços sem uso.
 
